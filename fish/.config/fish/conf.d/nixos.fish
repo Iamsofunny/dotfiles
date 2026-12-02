@@ -7,6 +7,7 @@ if test -e /etc/NIXOS
         nix flake update --flake $repo/nix $argv; or return $status
 
         if not git -C $repo diff --quiet -- nix/flake.lock
+            printf '\n%s── git: commit & push flake.lock ─────────────────────────%s\n' (set_color --bold blue) (set_color normal)
             git -C $repo add nix/flake.lock; or return $status
             git -C $repo commit -m "update flake.lock ("(date '+%Y-%m-%d %H:%M')")" -- nix/flake.lock; or return $status
             git -C $repo push
@@ -38,6 +39,7 @@ if test -e /etc/NIXOS
 
         set -l dirty (git -C $repo status --porcelain)
         if test (count $dirty) -gt 0
+            printf '\n%s── git: commit & push dotfiles ───────────────────────────%s\n' (set_color --bold blue) (set_color normal)
             git -C $repo add -A; or return $status
             git -C $repo commit -m "$msg"; or return $status
             git -C $repo push
