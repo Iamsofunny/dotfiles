@@ -1,6 +1,6 @@
 # Core replacements
-alias cat="bat"
-alias ccat="command cat"
+alias cat="bat --style=changes"
+alias plain="command cat"
 alias ls="lsd -F"
 alias cp="cp -i"
 alias e="micro"

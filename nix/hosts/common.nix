@@ -136,6 +136,7 @@
     sshpass
     tealdeer # tldr
     unzip
+    yazi
     zip
     zoxide # cd replacement
 
