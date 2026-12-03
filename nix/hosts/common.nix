@@ -126,6 +126,7 @@
     bat # cat replacement
     btop # System Overview
     claude-code
+    glow # MD renderer
     jq # JSON processor
     lsd # ls replacement
     metasploit # CTF Tool
