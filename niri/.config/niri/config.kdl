@@ -194,6 +194,11 @@ binds {
     Print       { screenshot-screen; }
     Shift+Print { screenshot-window; }
 
+    // Screen mirroring: niri has no output mirroring, wl-mirror shows the
+    // focused output in a window. Move it to the target output, then
+    // Mod+Shift+F to fullscreen it there.
+    Mod+P repeat=false { spawn-sh "wl-mirror $(niri msg --json focused-output | jq -r .name)"; }
+
     // Applications such as remote-desktop clients and software KVM switches may
     // request that niri stops processing the keyboard shortcuts defined here
     // so they may, for example, forward the key presses as-is to a remote machine.

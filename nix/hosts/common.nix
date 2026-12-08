@@ -126,6 +126,7 @@
     bat # cat replacement
     btop # System Overview
     claude-code
+    gh # GitHub
     glow # MD renderer
     jq # JSON processor
     lsd # ls replacement

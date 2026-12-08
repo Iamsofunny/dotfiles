@@ -7,5 +7,6 @@
 
   environment.systemPackages = with pkgs; [
     wl-clipboard
+    wl-mirror # output mirroring: niri has no built-in mirror
   ];
 }

@@ -82,9 +82,8 @@ tooltip label {
    ══════════════════════════════════════════════════════════════════════════ */
 
 /* Every right-side module */
-#cpu,
 #custom-cpu,
-#network,
+#custom-network,
 #pulseaudio,
 #bluetooth,
 #backlight,
@@ -99,8 +98,8 @@ tooltip label {
   transition: color 150ms ease, background 150ms ease;
 }
 
-#cpu:hover,
-#network:hover,
+#custom-cpu:hover,
+#custom-network:hover,
 #pulseaudio:hover,
 #bluetooth:hover,
 #backlight:hover,
@@ -111,24 +110,20 @@ tooltip label {
   background: @background-hover;
 }
 
-#cpu,
 #idle_inhibitor,
-#network.wifi,
-#network.ethernet,
-#network.disconnected {
+#custom-network {
   padding: 0px 14px 0px 10px;
 }
 
 /* ── CPU ────────────────────────────────────────────────────────────────── */
-#cpu.warning {
-  color: @warning;
-}
-#cpu.critical {
-  color: @urgent;
+/* custom/cpu: plain "NN%" in the bar, per-core + temp in the tooltip. Load
+   colouring lives in the tooltip text, so there are no state classes here. */
+#custom-cpu {
+  color: @text;
 }
 
 /* ── Network ─────────────────────────────────────────────────────────────── */
-#network.disconnected {
+#custom-network.disconnected {
   color: @text-inactive;
 }
 

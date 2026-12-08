@@ -17,9 +17,8 @@
   ],
 
   "modules-right": [
-    // "cpu",
     "custom/cpu",
-    "network",
+    "custom/network",
     "pulseaudio",
     // "bluetooth",
     "backlight",
@@ -65,37 +64,30 @@
   },
 
   // ── Right ──────────────────────────────────────────────────────────────────
-  // "cpu": {
-  //   "interval": 1,
-  //   "format": "{icon0}{icon1}{icon2}{icon3}{icon4}{icon5}{icon6}{icon7}{icon8}{icon9}{icon10}{icon11}{icon12}{icon13}{icon14}{icon15} {usage}% ",
-  //   "format-icons": ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"],
-  //   // CSS classes for recoloring under load (see style.css #cpu.warning/.critical)
-  //   "states": {
-  //     "warning": 70,
-  //     "critical": 90
-  //   }
-  // },
 
+  // Bar shows usage % only; hover shows overall usage, temperature and
+  // per-core usage. The script is a long-running streamer (it loops itself,
+  // hence no "interval"), so exec-on-event is off to stop a click from
+  // spawning a second poller, and waybar respawns it if it ever dies.
   "custom/cpu": {
-      "format": "{}",
-      "return-type": "json",
-      "interval": 5,
-      "exec": "~/.config/waybar/scripts/waybar-cpu.py",
-      "on-click": "kitty -e btop"
+    "format": "{}",
+    "return-type": "json",
+    "exec": "~/.config/waybar/scripts/waybar-cpu.py",
+    "restart-interval": 2,
+    "exec-on-event": false,
+    "on-click": "kitty -e btop"
   },
 
-  "network": {
-    "format-wifi": "󰤨",
-    "format-ethernet": "󰈀",
-    "format-disconnected": "󰤭",
-    "format-linked": "󰈀  (no IP)",
-    "tooltip-format-wifi": "{essid}  {signalStrength}%\n{ipaddr}/{cidr}",
-    "tooltip-format-ethernet": "{ifname}\n{ipaddr}/{cidr}",
-    "tooltip-format-disconnected": "Disconnected",
-    // nmtui ships with NetworkManager, so this works without extra packages
-    // "on-click": "kitty --title nmtui -e nmtui",
-    "on-click": "nm-connection-editor",
-    "interval": 5
+  // Custom so the tooltip can carry rates: the native network module has no
+  // speed variables. Text is the state icon only (fixed width, so it can't
+  // shift the bar); SSID/signal, IP and up/down rates are all on hover.
+  "custom/network": {
+    "format": "{}",
+    "return-type": "json",
+    "exec": "~/.config/waybar/scripts/waybar-network.py",
+    "restart-interval": 2,
+    "exec-on-event": false,
+    "on-click": "nm-connection-editor"
   },
 
   "pulseaudio": {
