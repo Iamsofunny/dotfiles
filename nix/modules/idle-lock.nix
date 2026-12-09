@@ -4,6 +4,14 @@ let
   hyprlock = lib.getExe pkgs.hyprlock;
   pidof = lib.getExe' pkgs.procps "pidof";
   niri = lib.getExe config.programs.niri.package;
+
+  # Dim cue before locking. brightnessctl --save stores the current level under
+  # $XDG_RUNTIME_DIR (present in the systemd user service), --restore puts it
+  # back. Only the panel backlight (amdgpu_bl2) dims; the HDMI monitor has no
+  # software brightness control, ddcutil would need i2c-dev first.
+  brightnessctl = lib.getExe pkgs.brightnessctl;
+  dim = "${brightnessctl} --class=backlight --save set 10%";
+  undim = "${brightnessctl} --class=backlight --restore";
 in
 {
   # Required by Home Manager's programs.hyprlock so hyprlock can authenticate
@@ -29,6 +37,12 @@ in
         };
 
         listener = [
+          {
+            # 5 s of dimmed screen before the lock, a warning to move.
+            timeout = 295;
+            on-timeout = dim;
+            on-resume = undim;
+          }
           {
             timeout = 300;
             on-timeout = "${pidof} hyprlock || ${hyprlock}";

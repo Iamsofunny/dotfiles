@@ -35,6 +35,11 @@ in
       "${niri} -c ${greeterNiriConfig} -- ${pkgs.runtimeShell} -c '${hyprlogin}; ${niri} msg action quit --skip-confirmation'";
   };
 
+  # hyprlogin's background image must be readable by the `greeter` user, which
+  # cannot see /home/matze. Expose the repo copy at /etc/backgrounds/, the path
+  # hyprlogin/hyprlogin.conf points at.
+  environment.etc."backgrounds/hands.png".source = ../../wallpapers/hands.png;
+
   # hyprlogin reads /etc/hyprlogin/hyprlogin.conf as the `greeter` user.
   # Sessions come from NixOS's session registry, not /usr/share, and
   # general:exit_command is cleared because the greeter wrapper quits Niri

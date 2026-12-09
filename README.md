@@ -12,6 +12,9 @@ that builds a Niri Wayland desktop for a single laptop
   bootloader + hostname + `hardware-configuration.nix` **placeholder** each
 - `nix/modules/` — one module per settled subtree (greetd, niri, portals, waybar,
   swaync, idle/lock, fuzzel, env, HM wiring)
+- `wallpapers/` — images shared by hyprlock (read from this path directly)
+  and hyprlogin (copied to `/etc/backgrounds/` by `nix/modules/greetd.nix`,
+  because the `greeter` user cannot read `/home`)
 - `<app>/.config/<app>/…` — the verbatim configs ("Option A", no Nix rewrite):
   - **Hot-reload** (out-of-store symlinks, edit + reload, no rebuild):
     niri `config.kdl`, waybar `config.jsonc`/`style.css`/`colors.css`,
@@ -62,7 +65,7 @@ Daemons run as systemd user services bound to `graphical-session.target`:
 
 - `hosts/laptop/hardware-configuration.nix` is a stub — must come from the
   real machine (step 2 above).
-- hypridle timeouts (300/360 s) are starter values — tune them in
+- hypridle timeouts (295/300/360 s: dim, lock, monitors off) are starter values — tune them in
   `nix/modules/idle-lock.nix`.
 - swaync `style.css`/`config.json` and `fuzzel.ini` are minimal
   placeholders — paste in your real ones anytime.
