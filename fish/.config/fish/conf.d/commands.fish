@@ -4,6 +4,7 @@ alias plain="command cat"
 alias ls="lsd -F"
 alias cp="cp -i"
 alias e="micro"
+alias copy="wl-copy"
 
 # Networking & Help
 alias wol-nas="wol --verbose 90:09:d0:19:11:23"

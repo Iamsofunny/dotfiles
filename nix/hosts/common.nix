@@ -168,6 +168,7 @@
     obs-studio
     pi-coding-agent
     thunderbird # Mail client
+    t3code
     vlc # Media Player
     vscode
 
