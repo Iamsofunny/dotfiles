@@ -123,6 +123,7 @@
     kitty
     ## Programms
     antigravity-cli
+    antigravity-acp
     appimage-run # Appimmages zum laufen bringen
     bat # cat replacement
     btop # System Overview
