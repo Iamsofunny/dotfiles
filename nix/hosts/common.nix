@@ -122,6 +122,7 @@
     # Shell
     kitty
     ## Programms
+    antigravity
     appimage-run # Appimmages zum laufen bringen
     bat # cat replacement
     btop # System Overview
