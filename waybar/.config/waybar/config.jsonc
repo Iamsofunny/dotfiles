@@ -21,7 +21,7 @@
     "custom/network",
     "pulseaudio",
     // "bluetooth",
-    "backlight",
+    // "backlight",
     "tray",
     "custom/notification",
     "battery",
